@@ -48,6 +48,8 @@ class ScenePublisher:
 
     def start(self) -> None:
         """Connect, discover prims, and handshake."""
+        if self._connector is not None:
+            raise RuntimeError("ScenePublisher is already started; call stop() first.")
         from .pose_reader import PoseReader  # lazy: Isaac only needed at runtime
 
         connector = MultiverseConnector(self._port, self._meta_data)
@@ -92,7 +94,10 @@ class ScenePublisher:
             return
         try:
             positions, quaternions = self._pose_reader.get_world_poses()
-        except Exception:  # noqa: BLE001 - a prim may have vanished; self-heal once
+        except Exception as exc:  # noqa: BLE001 - a prim may have vanished; self-heal once
+            self._connector.logwarn(
+                f"Reading world poses failed ({exc}); rescanning and retrying once."
+            )
             self.rescan()
             if not self._prim_paths:
                 return
@@ -101,9 +106,10 @@ class ScenePublisher:
         sim_time = self._connector.sim_time
         send_data = flatten_send_data(sim_time, positions, quaternions)
         expected = 1 + 7 * len(self._prim_paths)
-        assert len(send_data) == expected, (
-            f"send_data length {len(send_data)} != expected {expected}"
-        )
+        if len(send_data) != expected:
+            raise ValueError(
+                f"send_data length {len(send_data)} != expected {expected}"
+            )
         self._connector.send_data = send_data
         self._connector.send_and_receive_data()
 
