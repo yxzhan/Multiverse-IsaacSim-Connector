@@ -12,11 +12,20 @@ def prim_path_to_object_name(prim_path: str) -> str:
 def build_name_maps(
     prim_paths: Sequence[str],
 ) -> Tuple[Dict[str, str], Dict[str, str]]:
-    """Return (path->name, name->path) for the given ordered prim paths."""
+    """Return (path->name, name->path) for the given ordered prim paths.
+
+    Raises ValueError if two distinct prim paths produce the same object name
+    (i.e. an object-name collision), because Multiverse requires unique names.
+    """
     path_to_name: Dict[str, str] = {}
     name_to_path: Dict[str, str] = {}
     for path in prim_paths:
         name = prim_path_to_object_name(path)
+        if name in name_to_path and name_to_path[name] != path:
+            raise ValueError(
+                f"Object-name collision: '{name}' is produced by both "
+                f"'{name_to_path[name]}' and '{path}'"
+            )
         path_to_name[path] = name
         name_to_path[name] = path
     return path_to_name, name_to_path

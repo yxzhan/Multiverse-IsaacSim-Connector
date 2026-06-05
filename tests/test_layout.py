@@ -35,3 +35,9 @@ def test_flatten_send_data_count_mismatch_raises():
     quaternions = np.zeros((1, 4))
     with pytest.raises(ValueError, match="mismatch"):
         flatten_send_data(0.0, positions, quaternions)
+
+
+def test_build_name_maps_raises_on_object_name_collision():
+    # "/A/B" and "/A_B" both map to object name "A_B".
+    with pytest.raises(ValueError, match="collision"):
+        build_name_maps(["/A/B", "/A_B"])
