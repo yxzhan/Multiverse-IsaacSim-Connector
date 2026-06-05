@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "isaacsim-connector"
+version = "0.1.0"
+description = "Publish Isaac Sim scene prim world poses to a Multiverse Server, TF-broadcaster style."
+requires-python = ">=3.10"
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+test = ["pytest", "usd-core"]
+
+[tool.setuptools.packages.find]
+include = ["isaacsim_connector*"]
