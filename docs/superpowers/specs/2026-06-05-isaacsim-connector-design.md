@@ -1,11 +1,15 @@
-# isaacsim_connector — Isaac Sim 场景状态发布模块 设计文档
+# Multiverse-IsaacSim-Connector — Isaac Sim 场景状态发布模块 设计文档
 
 日期：2026-06-05
 状态：已确认，待实现
 
+> 命名约定：**项目 / repo 名 = `Multiverse-IsaacSim-Connector`**；其中的 **Python 包名 =
+> `isaacsim_connector`**（repo 名含连字符不能作包名，故区分）。
+
 ## 目标
 
-提供一个**独立 repo / 可 `import` 的 Python 包 `isaacsim_connector`**，把 Isaac Sim 场景中
+提供一个**独立 repo `Multiverse-IsaacSim-Connector`**，内含可 `import` 的 Python 包
+`isaacsim_connector`，把 Isaac Sim 场景中
 指定根路径下所有可变换 Xform prim 的**世界位姿（position + quaternion）**发布到 Multiverse
 Server，作用类似 ROS 的 TF broadcaster —— 单向发布、反映仿真运行时的真实场景状态。
 
@@ -14,7 +18,7 @@ Server，作用类似 ROS 的 TF broadcaster —— 单向发布、反映仿真�
 
 ## 需求共识
 
-- **独立 repo**，包名 `isaacsim_connector`，可 `import` 进用户的 Isaac Sim 脚本。
+- **独立 repo** `Multiverse-IsaacSim-Connector`，包名 `isaacsim_connector`，可 `import` 进用户的 Isaac Sim 脚本。
 - 发布范围：**指定根路径下所有可变换的 Xform prim**（递归）。
 - 发布内容：每个 prim 的**世界位姿** = position(xyz) + quaternion。
 - 方向：**只发布**（Isaac Sim → Multiverse Server，单向）。
@@ -39,7 +43,7 @@ Multiverse-ClientPy（`github.com/Multiverse-Framework/Multiverse-ClientPy`）**
 ## Repo 结构
 
 ```
-isaacsim_connector/                      # repo 根
+Multiverse-IsaacSim-Connector/           # repo 根
 ├── isaacsim_connector/                  # Python 包
 │   ├── __init__.py                      # 触发 _bootstrap，导出 ScenePublisher
 │   ├── _bootstrap.py                    # 把 external/Multiverse-ClientPy 加入 sys.path
