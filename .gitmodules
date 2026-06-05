@@ -1,0 +1,3 @@
+[submodule "external/Multiverse-ClientPy"]
+	path = external/Multiverse-ClientPy
+	url = https://github.com/Multiverse-Framework/Multiverse-ClientPy.git
